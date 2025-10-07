@@ -1,0 +1,41 @@
+import type React from "react"
+import type { Metadata } from "next"
+import { GeistSans } from "geist/font/sans"
+import { GeistMono } from "geist/font/mono"
+import { Analytics } from "@vercel/analytics/next"
+import { Cairo } from "next/font/google"
+import "./globals.css"
+import { Navigation } from "@/components/navigation"
+import { ScrollToTop } from "@/components/scroll-to-top"
+import { Suspense } from "react"
+
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  variable: "--font-cairo",
+  display: "swap",
+})
+
+export const metadata: Metadata = {
+  title: "STR Clan - كلان STR",
+  description: "كلان STR للديبيت والألعاب - STR Clan for Debate and Gaming",
+  generator: "v0.app",
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="ar" dir="rtl" className="dark" suppressHydrationWarning>
+      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} ${cairo.variable} antialiased`}>
+        <ScrollToTop />
+        <Suspense fallback={<div>Loading...</div>}>
+          <Navigation />
+          <main className="min-h-screen">{children}</main>
+        </Suspense>
+        <Analytics />
+      </body>
+    </html>
+  )
+}

@@ -1,0 +1,142 @@
+import Link from "next/link"
+import Image from "next/image"
+import { Users, Crown, ExternalLink } from "lucide-react"
+import { Card, CardContent } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+
+export default function MembersPage() {
+  const owner = {
+    name: "ليدر",
+    role: "المالك",
+    tiktok: "https://tiktok.com/@str.leader",
+    image: "https://i.ibb.co/vvYHtydc/IMG-20251007-080223-832.jpg",
+  }
+
+  const members = [
+    {
+      name: "باتشيرا",
+      tiktok: "https://www.tiktok.com/@ba_ch_era_1?_t=ZS-90LHpdLYa3T&_r=1",
+      image: "https://i.ibb.co/5W1ZG5st/IMG-20251007-081024-485.jpg",
+    },
+    {
+      name: "رايدن",
+      tiktok: "https://www.tiktok.com/@zeyad.x776?_t=ZS-90LI6AAZ5HE&_r=1",
+      image: "https://i.ibb.co/C3y8f3qW/IMG-20251007-081222-345.jpg",
+    },
+    {
+      name: "علي",
+      tiktok: "https://www.tiktok.com/@rtt_hutm?_t=ZS-90LIRMx8H5T&_r=1",
+      image: "https://i.ibb.co/PZ8LQYvb/IMG-20251007-081920-825.jpg",
+    },
+    {
+      name: "بلايز",
+      tiktok: "https://vt.tiktok.com/ZSUFdw9B7/",
+      image: "https://i.ibb.co/93csYwNy/IMG-20251007-082902-004.jpg",
+    },
+    {
+      name: "استا",
+      tiktok: "https://www.tiktok.com/@asta_axe?_t=ZS-90LJPFE1Dbm&_r=1",
+      image: "https://i.ibb.co/3YhLhDpS/IMG-20251007-083050-816.jpg",
+    },
+    {
+      name: "سير",
+      tiktok: "https://www.tiktok.com/@i6.qh?_t=ZS-90LJW95BFlS&_r=1",
+      image: "https://i.ibb.co/gLx0dLj8/IMG-20251007-083204-085.jpg",
+    },
+  ]
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      {/* Header */}
+      <div className="text-center mb-16 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-6">
+          <Users className="w-8 h-8" />
+        </div>
+        <h1 className="text-4xl md:text-6xl font-bold mb-4 text-balance">أعضاء الكلان</h1>
+        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">تعرف على فريق STR المميز</p>
+      </div>
+
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col lg:flex-row gap-8 items-start">
+          {/* Owner Section - Centered at top */}
+          <div className="w-full lg:w-1/2 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-100">
+            <Card className="overflow-hidden border-2 border-primary/50 bg-gradient-to-br from-primary/5 to-secondary/5 hover:shadow-xl hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="p-8">
+                <div className="flex flex-col items-center text-center">
+                  <div className="relative mb-6 group">
+                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-violet-600 rounded-full blur-xl opacity-50 group-hover:opacity-75 transition-opacity" />
+                    <div className="relative w-32 h-32 rounded-full overflow-hidden border-4 border-purple-500 shadow-lg shadow-purple-500/50 group-hover:border-violet-500 transition-colors">
+                      <Image src={owner.image || "/placeholder.svg"} alt={owner.name} fill className="object-cover" />
+                    </div>
+                    <div className="absolute -top-2 -right-2 w-10 h-10 bg-gradient-to-r from-purple-500 to-violet-600 rounded-full flex items-center justify-center shadow-lg">
+                      <Crown className="w-5 h-5 text-white" />
+                    </div>
+                  </div>
+                  <div className="mb-2 px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-semibold">
+                    {owner.role}
+                  </div>
+                  <h2 className="text-3xl font-bold mb-4">{owner.name}</h2>
+                  <Button
+                    asChild
+                    className="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-primary-foreground font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-105"
+                  >
+                    <Link href={owner.tiktok} target="_blank" rel="noopener noreferrer">
+                      زيارة الحساب
+                      <ExternalLink className="mr-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Members Section - Right side vertically */}
+          <div className="w-full lg:w-1/2">
+            <h2 className="text-3xl font-bold text-center lg:text-right mb-8 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
+              الأعضاء
+            </h2>
+            <div className="space-y-4">
+              {members.map((member, index) => (
+                <Card
+                  key={index}
+                  className="group overflow-hidden hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-1 animate-in fade-in slide-in-from-bottom-4 duration-1000"
+                  style={{ animationDelay: `${(index + 3) * 100}ms` }}
+                >
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-4">
+                      <div className="relative group/image shrink-0">
+                        <div className="absolute inset-0 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-full blur-lg opacity-0 group-hover:opacity-50 transition-opacity" />
+                        <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-yellow-500 group-hover:border-yellow-400 transition-colors shadow-md shadow-yellow-500/30">
+                          <Image
+                            src={member.image || "/placeholder.svg"}
+                            alt={member.name}
+                            fill
+                            className="object-cover group-hover/image:scale-110 transition-transform duration-300"
+                          />
+                        </div>
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-xl font-bold mb-2">{member.name}</h3>
+                        <Button
+                          asChild
+                          variant="outline"
+                          size="sm"
+                          className="border-primary/50 hover:bg-primary hover:text-primary-foreground transition-all hover:scale-105 bg-transparent"
+                        >
+                          <Link href={member.tiktok} target="_blank" rel="noopener noreferrer">
+                            زيارة الحساب
+                            <ExternalLink className="mr-2 h-3 w-3" />
+                          </Link>
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
